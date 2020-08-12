@@ -3,30 +3,27 @@
 #include <vector>
 #include "signal_processing.h"
 
-using std::cout; 
-using std::endl; 
-using std::string;
-
-int main(int argc, char *argv[]) {
+int main(int argc, char *argv[]) 
+{
 	double gain; 
 	double f; /* frequency */
 	double fs; /* sampling frequency */
 	double phase; 
 
-	cout << "Enter gain value: " << endl;
+	std::cout << "Enter gain value: " << std::endl;
 	std::cin >> gain; 
-	cout << "Enter a frequency value: " << endl; 
+	std::cout << "Enter a frequency value: " << std::endl; 
 	std::cin >> f; 
-	cout << "Enter a sampling frequency value: " << endl; 
+	std::cout << "Enter a sampling frequency value: " << std::endl; 
 	std::cin >> fs; 
-	cout << "Enter a phase value: " << endl; 
+	std::cout << "Enter a phase value: " << std::endl; 
 	std::cin >> phase; 
 
 	Signal sig(gain, f, fs, phase);
-	std::vector<double> res = sig.generateSig();  
+	std::vector<double> res = sig.generateSig(); 
+	sig.produceGraph(res);
 
-	for (double& i:res) std::cout << ' ' << i;
-  std::cout << '\n'; 
-
+	//for (double& i:res) std::cout << ' ' << i;
+  //std::cout << '\n'; 
 	return 0; 
 }
