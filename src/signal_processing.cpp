@@ -12,7 +12,7 @@ Signal::Signal(double gain, double freq, double freqsampling, double phase) :g(g
 {
 }
 
-std::vector<double> Signal::generateSig() 
+std::vector<double> Signal::Generate_Sig() 
 {
   std::vector<double> signal; // Vector for signal values
   std::vector<int> x(1024); // Vector to hold the 'x' range using iota 
@@ -20,13 +20,14 @@ std::vector<double> Signal::generateSig()
 
   for (int& i:x) 
   {
-    double calc = sin((2 * M_PI * f) * i); 
+    double linear_gain = pow(10, (int(g)/20));
+    double calc = linear_gain * sin(2 * M_PI * f * (i / fs) + (p * M_PI)); 
     signal.push_back(calc);
   } 
   return signal; 
 }
   
-void Signal::produceGraph(std::vector<double> &signal) 
+void Signal::Produce_Graph(std::vector<double> &signal) 
 {
   plt::plot({signal});
   plt::show();
