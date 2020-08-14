@@ -9,6 +9,8 @@
     "type_traits": "cpp",
     "typeinfo": "cpp",
     "algorithm": "cpp",
-    "optional": "cpp"
-  }
+    "optional": "cpp",
+    "vector": "cpp"
+  },
+  "git.ignoreLimitWarning": true
 }

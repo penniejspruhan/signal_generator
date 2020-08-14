@@ -6,8 +6,6 @@
 #include "utilities.h"
 #include "../include/matplotlib-cpp/matplotlibcpp.h" 
 
-namespace plt = matplotlibcpp;
-
 Signal::Signal(double gain, double freq, double freqsampling, double phase) :g(gain), f(freq), fs(freqsampling), p(phase) 
 {
 }
@@ -27,8 +25,11 @@ std::vector<double> Signal::Generate_Sig()
   return signal; 
 }
   
-void Signal::Produce_Graph(std::vector<double> &signal) 
+void Signal::Produce_Graph(std::vector<std::vector<double>> &signal) 
 {
-  plt::plot({signal});
-  plt::show();
+  for (const auto& inner : signal) 
+		{
+      matplotlibcpp::plot({inner});
+		}
+  matplotlibcpp::show();
 }
