@@ -5,4 +5,5 @@ class Signal
     Signal (double gain, double freq, double freqssampling, double phase); 
     std::vector<double> Generate_Sig(); 
     void Add_Signals(std::vector<std::vector<double>> &signal);
+    ~Signal(); 
 };

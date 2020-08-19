@@ -1,13 +1,15 @@
 #include <iostream>
 #include <cmath>
 #include <vector>
-#include <numeric>
-#include <algorithm>
 #include "signal_processing.h"
 #include "../include/matplotlib-cpp/matplotlibcpp.h" 
 
 Signal::Signal(double gain, double freq, double freqsampling, double phase) :g(gain), f(freq), fs(freqsampling), p(phase) 
 {
+}
+
+Signal::~Signal() {
+  std::cout << "Object is being deleted" << std::endl;
 }
 
 std::vector<double> Signal::Generate_Sig() 
@@ -18,9 +20,19 @@ std::vector<double> Signal::Generate_Sig()
 
   for (int& i:x) 
   {
-    double linear_gain = pow(10, (int(g)/20));
-    double calc = linear_gain * sin(2 * M_PI * f * (i / fs) + (p * M_PI)); 
-    signal.push_back(calc);
+    try {
+      double linear_gain = pow(10, (int(g)/20));
+      double calc = linear_gain * sin(2 * M_PI * f * (i / fs) + (p * M_PI)); 
+      signal.push_back(calc);
+      
+      if (g == 0 || f == 0 || fs != 1024) 
+      {
+        throw "Error: Gain, Frequency, Sampling Frequency is Incorrect.";
+      }
+    }
+    catch (const char* msg) {
+      std::cout << msg << std::endl;
+    }
   } 
   return signal; 
 }
