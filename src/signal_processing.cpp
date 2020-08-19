@@ -2,8 +2,8 @@
 #include <cmath>
 #include <vector>
 #include <numeric>
+#include <algorithm>
 #include "signal_processing.h"
-#include "utilities.h"
 #include "../include/matplotlib-cpp/matplotlibcpp.h" 
 
 Signal::Signal(double gain, double freq, double freqsampling, double phase) :g(gain), f(freq), fs(freqsampling), p(phase) 
@@ -24,12 +24,20 @@ std::vector<double> Signal::Generate_Sig()
   } 
   return signal; 
 }
-  
-void Signal::Produce_Graph(std::vector<std::vector<double>> &signal) 
-{
-  for (const auto& inner : signal) 
-		{
-      matplotlibcpp::plot({inner});
-		}
-  matplotlibcpp::show();
+
+void Signal::Add_Signals(std::vector<std::vector<double>> &signal)
+{ 
+  std::vector<double> added_vals(1024, 0); 
+  for (int i = 0; i < signal.size(); i++) 
+  {
+    for (int j = 0; j < signal[i].size(); j++) 
+    {
+      added_vals[j] += signal[i][j];
+      if (signal.size() - 1 == i && signal[i].size() - 1 == j)
+      {
+        matplotlibcpp::plot({added_vals});
+        matplotlibcpp::show();
+      }
+    }
+  } 
 }
